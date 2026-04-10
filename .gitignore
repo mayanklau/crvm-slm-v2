@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+
+# Training artefacts
+runs/
+data/corpus*.jsonl
+*.pt
+*.ckpt
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

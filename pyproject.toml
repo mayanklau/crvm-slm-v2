@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crvm-slm"
+version = "0.1.0"
+description = "Small language model specialised for the CRVM Agent domain (FAIR CRQ, SSVC prioritization, HITL governance)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "EY AI for Cyber" }]
+keywords = ["slm", "cybersecurity", "fair", "crq", "ssvc", "vulnerability-management"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "torch>=2.1",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+bpe = ["tokenizers>=0.15"]
+yaml = ["pyyaml>=6.0"]
+dev = [
+  "pytest>=7.4",
+  "tokenizers>=0.15",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+crvm-slm = "crvm_slm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crvm_slm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
